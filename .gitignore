@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Expo generated files
+.expo/
+.expo-shared/
+web-build/
+dist/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated Android packages
+*.apk
+*.aab
