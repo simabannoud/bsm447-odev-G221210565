@@ -20,7 +20,17 @@ Japon mutfağına ait tarifleri listeleyen, tarif ayrıntılarını gösteren ve
 
 ## Mevcut durum
 
-Bu ilk commit ile proje bilgileri, uygulama kapsamı ve Git hariç tutma kuralları eklendi. Expo kurulumu ve uygulama özellikleri henüz tamamlanmadı. Aşağıdaki özellikler geliştirme planıdır.
+Expo projesi `mobile/` klasöründe oluşturuldu. Başlangıç ekranı Android telefonda Expo Go ile çalıştırıldı.
+
+8 Aralık sürümünde Japon tariflerini çalışma anında API'den alan liste ekranı eklendi:
+
+- `useEffect` içinde `fetch` ile Japon mutfağı verileri istenir.
+- `FlatList`, yemek adlarını (`strMeal`) ve fotoğraflarını (`strMealThumb`) gösterir.
+- Her kaydın anahtarı `idMeal` alanıdır.
+- Yükleniyor, boş sonuç ve hata durumları gösterilir. Hata durumunda “Tekrar dene” ile yeniden istek yapılır.
+- İstek 15 saniyede tamamlanmazsa zaman aşımı mesajı gösterilir. Ekran kapanınca istek iptal edilir.
+
+Bu sürümün liste ekranı telefonda aşağıdaki kontrol adımlarıyla denenmelidir. Arama, Detay/Kaydedilenler ekranları, navigasyon, kalıcı kayıt ve 10'ar 10'ar gösterme sonraki geliştirme adımlarıdır.
 
 ## Planlanan ekranlar
 
@@ -32,12 +42,12 @@ Liste ve Kaydedilenler ekranları Bottom Tab Navigator içinde yer alacak. Detay
 
 ## Veri kaynağı
 
-TheMealDB verileri uygulama çalışırken fetch ile alınacak; sabit tarif JSON'u projeye eklenmeyecek.
+TheMealDB liste verileri uygulama çalışırken `fetch` ile alınır; sabit tarif JSON'u projeye eklenmez.
 
 - Japon mutfağı listesi: https://www.themealdb.com/api/json/v1/1/filter.php?a=Japanese
 - Tarif ayrıntısı: `https://www.themealdb.com/api/json/v1/1/lookup.php?i={idMeal}`
 
-Liste isteği yalnızca ad, görsel ve kimlik döndürür. Ayrıntılar için ikinci istek yapılacak. Boş olmayan `strIngredient1`–`strIngredient20` ve `strMeasure1`–`strMeasure20` alanları döngüyle birleştirilerek malzeme listesi oluşturulacak. `strYoutube` doluysa React Native `Linking.openURL` kullanılacak.
+Liste ekranında ad, görsel ve kimlik alanları kullanılır. Tam tarif ve malzeme ayrıntıları için ikinci istek yapılacak. Boş olmayan `strIngredient1`–`strIngredient20` ve `strMeasure1`–`strMeasure20` alanları döngüyle birleştirilerek malzeme listesi oluşturulacak. `strYoutube` doluysa React Native `Linking.openURL` kullanılacak.
 
 ## Kalıcı veri
 
@@ -61,12 +71,32 @@ Henüz eklenmedi. Üç ekranı gösteren en fazla 1 dakikalık ekran kaydı bağ
 
 ## Kurulum
 
-Expo projesi henüz kurulmadı. Kurulum ve çalıştırma adımları Expo kurulumu ile birlikte eklenecek.
+Node.js ve npm kurulu olmalıdır. İlk kurulumda depo kökünden:
+
+```powershell
+cd mobile
+npm ci
+npx expo start
+```
+
+Bağımlılıklar zaten kuruluysa `mobile` klasöründe `npx expo start` yeterlidir. Expo Go üzerinden QR kodu okutun; telefon ve bilgisayar aynı Wi-Fi ağında olmalıdır. Metro çalışırken Git komutlarını ayrı bir terminalde, depo kökünde çalıştırın.
+
+## Liste ekranını kontrol etme
+
+1. İnternet açıkken uygulamayı açın: yemek adları ve görselleri listelenmeli; liste aşağı kaydırılabilmelidir.
+2. Telefonun internetini kapatıp uygulamayı yeniden yükleyin: hata mesajı ve “Tekrar dene” düğmesi görünmelidir. Zayıf bağlantıda zaman aşımı en fazla 15 saniye bekler.
+3. İnterneti yeniden açıp “Tekrar dene”ye dokunun: tarifler tekrar gelmelidir.
+4. İnternet kesildiğinde Metro bağlantısı da kesilirse bağlantıyı yeniden kurup QR kodu tekrar okutun.
+
+API'nin döndürdüğü tarif sayısı değişebilir. Sayıyı artırmak için başka mutfak eklenmez ve tarifler çoğaltılmaz. 10'ar 10'ar gösterme henüz eklenmedi.
+
+Bu değişiklik yeni bir bağımlılık gerektirmez. `node_modules` ve `.expo` Git'e ve teslim ZIP'ine eklenmez.
 
 ## Teslim kontrolü
 
 - [ ] Expo projesi ve özel uygulama adı/simgesi
-- [ ] API'den çalışma anında Japon tariflerinin alınması
+- [x] API'den çalışma anında Japon tariflerinin alınması (liste kodu)
+- [ ] Güncel liste ekranının telefonda kontrol edilmesi
 - [ ] Arama ve 10'ar 10'ar gösterme
 - [ ] Bottom Tab + Stack navigasyonu
 - [ ] İkinci API isteği, malzeme döngüsü ve video bağlantısı
