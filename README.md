@@ -20,25 +20,26 @@ Japon mutfağına ait tarifleri listeleyen, tarif ayrıntılarını gösteren ve
 
 ## Mevcut durum
 
-Expo projesi `mobile/` klasöründe oluşturuldu. Başlangıç ekranı Android telefonda Expo Go ile çalıştırıldı.
+Expo projesi `mobile/` klasöründedir. Başlangıç ekranı ve 8 Aralık'ta eklenen Japon yemekleri listesi Android telefonda Expo Go ile çalıştırıldı.
 
-8 Aralık sürümünde Japon tariflerini çalışma anında API'den alan liste ekranı eklendi:
+9 Aralık sürümünde eklenenler:
 
-- `useEffect` içinde `fetch` ile Japon mutfağı verileri istenir.
-- `FlatList`, yemek adlarını (`strMeal`) ve fotoğraflarını (`strMealThumb`) gösterir.
-- Her kaydın anahtarı `idMeal` alanıdır.
-- Yükleniyor, boş sonuç ve hata durumları gösterilir. Hata durumunda “Tekrar dene” ile yeniden istek yapılır.
-- İstek 15 saniyede tamamlanmazsa zaman aşımı mesajı gösterilir. Ekran kapanınca istek iptal edilir.
+- Liste ve Kaydedilenler, React Navigation Bottom Tab Navigator içinde yer alır.
+- Bir yemeğe dokununca kök Native Stack üzerinden Detay açılır. Seçilen kayıt `route.params.meal` ile aktarılır.
+- Detay ekranı `lookup.php?i={idMeal}` adresine ikinci isteği yapar; kategori, mutfak, tarif ve ölçülü malzemeleri gösterir.
+- `strIngredient1`–`strIngredient20` ve karşılık gelen `strMeasure` alanları bir döngüyle birleştirilir. Boş malzemeler atlanır.
+- `strYoutube` doluysa “Videoyu aç” düğmesi `Linking.openURL` kullanır; açılamayan bağlantılarda mesaj gösterilir.
+- Liste ve detay aynı `useMeals` hook'unu kullanır. Yükleniyor, boş sonuç, hata, yeniden deneme, 15 saniyelik zaman aşımı ve istek iptali korunur.
 
-Bu sürümün liste ekranı telefonda aşağıdaki kontrol adımlarıyla denenmelidir. Arama, Detay/Kaydedilenler ekranları, navigasyon, kalıcı kayıt ve 10'ar 10'ar gösterme sonraki geliştirme adımlarıdır.
+**Henüz tamamlanmayanlar:** Kaydedilenler sekmesi şimdilik boş durum ekranıdır. Kaydet/çıkar işlemi ve AsyncStorage ile kalıcı kayıt, arama, 10'ar 10'ar gösterme, özel simge ve teslim bağlantıları sonraki adımlardır. Bu sürümün navigasyon ve detay ekranları telefonda aşağıdaki adımlarla ayrıca denenmelidir.
 
-## Planlanan ekranlar
+## Ekranlar ve kalan işler
 
 1. **Liste:** Japon yemeklerinin adı ve fotoğrafı; büyük/küçük harfe duyarsız arama; FlatList ve idMeal anahtarı. Önce 10 sonuç, sonra "Daha fazla" ile 10 sonuç daha.
 2. **Detay:** Kategori, mutfak, yapılış tarifi, ölçüleriyle malzemeler ve kaydetme/çıkarma düğmesi. Video bağlantısı varsa "Videoyu aç" düğmesi.
 3. **Kaydedilenler:** Kaydedilen tarifler; uygulama yeniden açıldığında AsyncStorage üzerinden geri yükleme.
 
-Liste ve Kaydedilenler ekranları Bottom Tab Navigator içinde yer alacak. Detay, Stack Navigator üzerinden açılacak ve seçilen kayıt route.params ile aktarılacak.
+Liste ve Kaydedilenler alt sekmelerdedir. Detay, Stack Navigator üzerinden bunların üstünde açılır ve seçilen kayıt `route.params.meal` ile alınır. Kaydetme ve kalıcı depolama henüz uygulanmadı.
 
 ## Veri kaynağı
 
@@ -47,7 +48,7 @@ TheMealDB liste verileri uygulama çalışırken `fetch` ile alınır; sabit tar
 - Japon mutfağı listesi: https://www.themealdb.com/api/json/v1/1/filter.php?a=Japanese
 - Tarif ayrıntısı: `https://www.themealdb.com/api/json/v1/1/lookup.php?i={idMeal}`
 
-Liste ekranında ad, görsel ve kimlik alanları kullanılır. Tam tarif ve malzeme ayrıntıları için ikinci istek yapılacak. Boş olmayan `strIngredient1`–`strIngredient20` ve `strMeasure1`–`strMeasure20` alanları döngüyle birleştirilerek malzeme listesi oluşturulacak. `strYoutube` doluysa React Native `Linking.openURL` kullanılacak.
+Liste ekranında ad, görsel ve kimlik alanları kullanılır. Tam tarif ve malzeme ayrıntıları için ikinci istek yapılır. Boş olmayan `strIngredient1`–`strIngredient20` ve karşılık gelen `strMeasure1`–`strMeasure20` alanları döngüyle birleştirilir. `strYoutube` doluysa React Native `Linking.openURL` kullanılır.
 
 ## Kalıcı veri
 
@@ -71,35 +72,61 @@ Henüz eklenmedi. Üç ekranı gösteren en fazla 1 dakikalık ekran kaydı bağ
 
 ## Kurulum
 
-Node.js ve npm kurulu olmalıdır. İlk kurulumda depo kökünden:
+Node.js ve npm kurulu olmalıdır. İlk kurulumda veya 9 Aralık sürümüne geçerken depo kökünden:
 
 ```powershell
 cd mobile
 npm ci
-npx expo start
+npx expo start --clear
 ```
 
-Bağımlılıklar zaten kuruluysa `mobile` klasöründe `npx expo start` yeterlidir. Expo Go üzerinden QR kodu okutun; telefon ve bilgisayar aynı Wi-Fi ağında olmalıdır. Metro çalışırken Git komutlarını ayrı bir terminalde, depo kökünde çalıştırın.
+Bu sürümde aşağıdaki bağımlılıklar eklendi; `package-lock.json` sürümleri sabitler. SDK ile uyumlu yerel paketler Expo CLI ile seçildi.
 
-## Liste ekranını kontrol etme
+| Paket | package.json sürümü |
+| --- | --- |
+| `@react-navigation/native` | `^7.5.3` |
+| `@react-navigation/bottom-tabs` | `^7.22.1` |
+| `@react-navigation/native-stack` | `^7.21.2` |
+| `react-native-screens` | `~4.31.0` |
+| `react-native-safe-area-context` | `~5.11.1` |
 
-1. İnternet açıkken uygulamayı açın: yemek adları ve görselleri listelenmeli; liste aşağı kaydırılabilmelidir.
-2. Telefonun internetini kapatıp uygulamayı yeniden yükleyin: hata mesajı ve “Tekrar dene” düğmesi görünmelidir. Zayıf bağlantıda zaman aşımı en fazla 15 saniye bekler.
-3. İnterneti yeniden açıp “Tekrar dene”ye dokunun: tarifler tekrar gelmelidir.
-4. İnternet kesildiğinde Metro bağlantısı da kesilirse bağlantıyı yeniden kurup QR kodu tekrar okutun.
+Sonraki çalıştırmalarda `mobile` klasöründe `npx expo start` yeterlidir. Expo Go üzerinden QR kodu okutun; telefon ve bilgisayar aynı Wi-Fi ağında olmalıdır. Güncelleme öncesi çalışan Metro varsa Ctrl+C ile durdurun. Git komutlarını ayrı terminalde, depo kökünde çalıştırın.
+
+## Telefon üzerinde kontrol
+
+1. Liste açıldığında Japon yemeklerinin adları ve görselleri görünmeli; aşağı kaydırılabilmelidir.
+2. Bir yemeğe dokunun: üstte geri düğmesi olan Detay açılmalıdır. Gösterilen ad, dokunduğunuz yemekle aynı olmalıdır.
+3. Kategori, mutfak, hazırlama metni ve ölçüleriyle malzemeleri kontrol edin.
+4. Geri dönüp farklı bir yemeği açın: yeni yemeğin ayrıntıları gelmelidir.
+5. Video bağlantısı olan tarifte “Videoyu aç”a dokunun; video açılmalıdır. Video alanı boşsa düğme görünmez.
+6. Geri dönüp Kaydedilenler sekmesine geçin: boş durum mesajı görünür. Liste sekmesine dönün.
+7. Bağlantı hatası oluşursa “Tekrar dene”yi kullanın. Metro ile telefonun bağlantısı da kesildiyse önce bağlantıyı yeniden kurup QR kodu okutun.
 
 API'nin döndürdüğü tarif sayısı değişebilir. Sayıyı artırmak için başka mutfak eklenmez ve tarifler çoğaltılmaz. 10'ar 10'ar gösterme henüz eklenmedi.
 
-Bu değişiklik yeni bir bağımlılık gerektirmez. `node_modules` ve `.expo` Git'e ve teslim ZIP'ine eklenmez.
+`node_modules` ve `.expo` Git'e ve teslim ZIP'ine eklenmez.
+
+## Dosya düzeni
+
+| Dosya | Görevi |
+| --- | --- |
+| `mobile/App.js` | Kök Stack ve iki alt sekme |
+| `mobile/src/screens/MealListScreen.js` | Japon yemekleri listesi, detay parametresi |
+| `mobile/src/screens/MealDetailScreen.js` | İkinci istek, ayrıntılar ve video düğmesi |
+| `mobile/src/screens/SavedMealsScreen.js` | Kaydedilenler sekmesinin boş durumu |
+| `mobile/src/hooks/useMeals.js` | Ortak veri isteği ve yükleme/hata durumu |
+| `mobile/src/mealUtils.js` | Ölçülü malzemeleri hazırlayan döngü |
+| `mobile/src/ui.js` | Ortak kartlar, durum görünümü ve stiller |
 
 ## Teslim kontrolü
 
 - [ ] Expo projesi ve özel uygulama adı/simgesi
 - [x] API'den çalışma anında Japon tariflerinin alınması (liste kodu)
-- [ ] Güncel liste ekranının telefonda kontrol edilmesi
+- [x] 8 Aralık liste ekranının telefonda kontrol edilmesi
+- [ ] 9 Aralık navigasyon ve detay ekranlarının telefonda kontrol edilmesi
 - [ ] Arama ve 10'ar 10'ar gösterme
-- [ ] Bottom Tab + Stack navigasyonu
-- [ ] İkinci API isteği, malzeme döngüsü ve video bağlantısı
+- [x] Bottom Tab + Stack navigasyonu (kod)
+- [x] İkinci API isteği, malzeme döngüsü ve video bağlantısı (kod)
 - [ ] AsyncStorage ile kalıcı kaydedilenler
 - [ ] En az 10 farklı günde en az 10 anlamlı commit
 - [ ] Üç gerçek ekran görüntüsü
