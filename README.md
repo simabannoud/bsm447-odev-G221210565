@@ -31,7 +31,15 @@ Expo projesi `mobile/` klasöründedir. Başlangıç ekranı ve 8 Aralık'ta ekl
 - `strYoutube` doluysa “Videoyu aç” düğmesi `Linking.openURL` kullanır; açılamayan bağlantılarda mesaj gösterilir.
 - Liste ve detay aynı `useMeals` hook'unu kullanır. Yükleniyor, boş sonuç, hata, yeniden deneme, 15 saniyelik zaman aşımı ve istek iptali korunur.
 
-**Henüz tamamlanmayanlar:** Kaydedilenler sekmesi şimdilik boş durum ekranıdır. Kaydet/çıkar işlemi ve AsyncStorage ile kalıcı kayıt, arama, 10'ar 10'ar gösterme, özel simge ve teslim bağlantıları sonraki adımlardır. Bu sürümün navigasyon ve detay ekranları telefonda aşağıdaki adımlarla ayrıca denenmelidir.
+10 Aralık sürümünde listeye anlık arama eklendi:
+
+- `TextInput` ile yazılan metin `query` state'inde tutulur.
+- `filterMeals`, API'den gelen tarifleri adlarına göre süzer. Büyük/küçük harf farkı ve baştaki/sondaki boşluklar dikkate alınmaz. Türkçe klavyedeki I/İ/ı farkına da tolerans gösterilir.
+- Eşleşme yoksa “Sonuç bulunamadı.” yazısı gösterilir; sonuç sayısı güncellenir.
+- “Temizle” düğmesi aramayı silip tüm API sonuçlarını geri getirir.
+- Arama mevcut veriler üzerinde yapılır; her tuşta yeni API isteği gönderilmez. Orijinal yemek adları ve kayıt kimlikleri değiştirilmez.
+
+**Henüz tamamlanmayanlar:** Kaydedilenler sekmesi şimdilik boş durum ekranıdır. Kaydet/çıkar işlemi ve AsyncStorage ile kalıcı kayıt, 10'ar 10'ar gösterme, özel simge ve teslim bağlantıları sonraki adımlardır. Yeni arama ekranı ve navigasyon telefonda aşağıdaki adımlarla ayrıca denenmelidir.
 
 ## Ekranlar ve kalan işler
 
@@ -72,6 +80,8 @@ Henüz eklenmedi. Üç ekranı gösteren en fazla 1 dakikalık ekran kaydı bağ
 
 ## Kurulum
 
+10 Aralık arama güncellemesi yeni paket gerektirmez. 9 Aralık sürümü çalışıyorsa dosyaları değiştirdikten sonra `mobile` klasöründe `npx expo start` yeterlidir.
+
 Node.js ve npm kurulu olmalıdır. İlk kurulumda veya 9 Aralık sürümüne geçerken depo kökünden:
 
 ```powershell
@@ -92,6 +102,14 @@ Bu sürümde aşağıdaki bağımlılıklar eklendi; `package-lock.json` sürüm
 
 Sonraki çalıştırmalarda `mobile` klasöründe `npx expo start` yeterlidir. Expo Go üzerinden QR kodu okutun; telefon ve bilgisayar aynı Wi-Fi ağında olmalıdır. Güncelleme öncesi çalışan Metro varsa Ctrl+C ile durdurun. Git komutlarını ayrı terminalde, depo kökünde çalıştırın.
 
+## Aramayı telefonda kontrol etme
+
+1. `chicken` ve `CHICKEN` yazın; sonuçlar aynı olmalıdır. Başına/sonuna boşluk ekleyince de değişmemelidir.
+2. `zzzzzz` gibi eşleşmeyen bir metinde “Sonuç bulunamadı.” görünmelidir.
+3. “Temizle”ye dokunun: arama kutusu boşalmalı ve tüm API sonuçları dönmelidir.
+4. Arama sonucundaki bir yemeğe dokunun: Detay aynı yemeği açmalıdır. Geri dönün: arama metni ve sonuçları korunmalıdır.
+5. Listeyi klavye açıkken de kaydırıp bir tarifi açmayı deneyin.
+
 ## Telefon üzerinde kontrol
 
 1. Liste açıldığında Japon yemeklerinin adları ve görselleri görünmeli; aşağı kaydırılabilmelidir.
@@ -111,11 +129,11 @@ API'nin döndürdüğü tarif sayısı değişebilir. Sayıyı artırmak için b
 | Dosya | Görevi |
 | --- | --- |
 | `mobile/App.js` | Kök Stack ve iki alt sekme |
-| `mobile/src/screens/MealListScreen.js` | Japon yemekleri listesi, detay parametresi |
+| `mobile/src/screens/MealListScreen.js` | Japon yemekleri listesi, arama, detay parametresi |
 | `mobile/src/screens/MealDetailScreen.js` | İkinci istek, ayrıntılar ve video düğmesi |
 | `mobile/src/screens/SavedMealsScreen.js` | Kaydedilenler sekmesinin boş durumu |
 | `mobile/src/hooks/useMeals.js` | Ortak veri isteği ve yükleme/hata durumu |
-| `mobile/src/mealUtils.js` | Ölçülü malzemeleri hazırlayan döngü |
+| `mobile/src/mealUtils.js` | Ölçülü malzeme döngüsü ve arama filtresi |
 | `mobile/src/ui.js` | Ortak kartlar, durum görünümü ve stiller |
 
 ## Teslim kontrolü
@@ -124,7 +142,9 @@ API'nin döndürdüğü tarif sayısı değişebilir. Sayıyı artırmak için b
 - [x] API'den çalışma anında Japon tariflerinin alınması (liste kodu)
 - [x] 8 Aralık liste ekranının telefonda kontrol edilmesi
 - [ ] 9 Aralık navigasyon ve detay ekranlarının telefonda kontrol edilmesi
-- [ ] Arama ve 10'ar 10'ar gösterme
+- [x] Büyük/küçük harfe duyarsız arama (kod)
+- [ ] 10 Aralık arama ekranının telefonda kontrol edilmesi
+- [ ] 10'ar 10'ar gösterme
 - [x] Bottom Tab + Stack navigasyonu (kod)
 - [x] İkinci API isteği, malzeme döngüsü ve video bağlantısı (kod)
 - [ ] AsyncStorage ile kalıcı kaydedilenler

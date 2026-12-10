@@ -17,3 +17,22 @@ export function buildIngredients(meal) {
 
   return ingredients;
 }
+
+/** @param {string} value */
+function normalizeSearch(value) {
+  // Türkçe klavyedeki I/İ/ı farkını da İngilizce tarif adlarıyla eşleştir.
+  return value.trim().toLowerCase().replace(/ı/g, 'i').replace(/\u0307/g, '');
+}
+
+/**
+ * @template {{strMeal: string}} T
+ * @param {T[]} meals
+ * @param {string} query
+ * @returns {T[]}
+ */
+export function filterMeals(meals, query) {
+  const search = normalizeSearch(query);
+  if (!search) return meals;
+
+  return meals.filter((meal) => normalizeSearch(meal.strMeal).includes(search));
+}
