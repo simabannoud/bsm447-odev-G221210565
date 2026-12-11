@@ -1,3 +1,4 @@
+import { useSavedMeals } from '../storage/SavedMealsContext';
 import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useMeals } from '../hooks/useMeals';
@@ -5,6 +6,7 @@ import { buildIngredients } from '../mealUtils';
 import { COLORS, RequestState, styles } from '../ui';
 
 export default function MealDetailScreen({ route }) {
+  const { savedMeals, ready, busy, toggleMeal } = useSavedMeals();
   // Seçili kayıt global değişken yerine navigasyon parametresinden gelir.
   const selectedMeal = route.params?.meal;
   const id = selectedMeal?.idMeal;
@@ -58,6 +60,10 @@ export default function MealDetailScreen({ route }) {
         <Text style={detailStyles.title} accessibilityRole="header">
           {meal.strMeal}
         </Text>
+        <Pressable accessibilityRole="button" disabled={!ready || busy}
+          onPress={() => toggleMeal(meal)} style={styles.button}>
+          <Text style={styles.buttonText}>{!ready ? 'Kaydedilenler yükleniyor...' : busy ? 'Kaydediliyor...' : savedMeals.some((item) => item.idMeal === meal.idMeal) ? 'Kaydedilenlerden kaldır' : 'Kaydet'}</Text>
+        </Pressable>
         <Text style={detailStyles.meta}>
           Kategori: {meal.strCategory || 'Belirtilmemiş'}
         </Text>

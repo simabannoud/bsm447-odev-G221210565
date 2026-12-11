@@ -1,3 +1,4 @@
+import { SavedMealsProvider } from './src/storage/SavedMealsContext';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -47,6 +48,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
+      <SavedMealsProvider>
       <NavigationContainer theme={theme}>
         <Stack.Navigator
           screenOptions={{
@@ -67,6 +69,7 @@ export default function App() {
           />
         </Stack.Navigator>
       </NavigationContainer>
+      </SavedMealsProvider>
     </SafeAreaProvider>
   );
 }
