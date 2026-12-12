@@ -11,6 +11,11 @@ const API_URL =
 export default function MealListScreen({ navigation }) {
   const { meals, loading, error, retry } = useMeals(API_URL);
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(10);
+  function changeQuery(value) {
+    setQuery(value);
+    setVisibleCount(10);
+  }
   const filteredMeals = filterMeals(meals, query);
 
   return (
@@ -24,7 +29,7 @@ export default function MealListScreen({ navigation }) {
         <View style={searchStyles.bar}>
           <TextInput
             value={query}
-            onChangeText={setQuery}
+            onChangeText={changeQuery}
             placeholder="Tarif ara..."
             placeholderTextColor={COLORS.muted}
             accessibilityLabel="Tarif ara"
@@ -39,7 +44,7 @@ export default function MealListScreen({ navigation }) {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Aramayı temizle"
-              onPress={() => setQuery('')}
+              onPress={() => changeQuery('')}
               style={({ pressed }) => [
                 searchStyles.clearButton,
                 pressed && styles.pressed,
@@ -51,7 +56,7 @@ export default function MealListScreen({ navigation }) {
         </View>
         {!loading && !error ? (
           <Text style={searchStyles.count} accessibilityLiveRegion="polite">
-            {filteredMeals.length} tarif
+            {Math.min(visibleCount, filteredMeals.length)} / {filteredMeals.length} tarif
           </Text>
         ) : null}
       </View>
@@ -61,7 +66,7 @@ export default function MealListScreen({ navigation }) {
       ) : (
         <FlatList
           style={{ flex: 1 }}
-          data={filteredMeals}
+          data={filteredMeals.slice(0, visibleCount)}
           keyExtractor={(item) => item.idMeal}
           contentContainerStyle={styles.list}
           keyboardShouldPersistTaps="handled"
@@ -80,7 +85,15 @@ export default function MealListScreen({ navigation }) {
             </Text>
           }
           ListFooterComponent={
-            <Text style={styles.source}>Kaynak: TheMealDB</Text>
+            <View>
+              {visibleCount < filteredMeals.length ? (
+                <Pressable accessibilityRole="button" style={styles.button}
+                  onPress={() => setVisibleCount((count) => count + 10)}>
+                  <Text style={styles.buttonText}>Daha fazla</Text>
+                </Pressable>
+              ) : null}
+              <Text style={styles.source}>Kaynak: TheMealDB</Text>
+            </View>
           }
         />
       )}
