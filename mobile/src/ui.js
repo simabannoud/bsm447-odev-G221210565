@@ -16,14 +16,14 @@ export const COLORS = {
   border: '#EADDD3',
 };
 
-export function RequestState({ loading, error, onRetry }) {
+export function RequestState({ loading, error, onRetry, loadingMessage = 'Tarifler yükleniyor...' }) {
   return (
     <View style={styles.center}>
       {loading ? (
         <ActivityIndicator size="large" color={COLORS.primary} />
       ) : null}
       <Text style={styles.message} accessibilityLiveRegion="polite">
-        {loading ? 'Tarifler yükleniyor...' : error}
+        {loading ? loadingMessage : error}
       </Text>
       {!loading && error && onRetry ? (
         <Pressable
@@ -106,6 +106,7 @@ export const styles = StyleSheet.create({
   },
   buttonText: { color: COLORS.white, fontSize: 16, fontWeight: '600' },
   pressed: { opacity: 0.75 },
+  disabled: { opacity: 0.5 },
   source: { color: COLORS.muted, textAlign: 'center', paddingVertical: 12 },
   emptyIcon: { fontSize: 56 },
 });
