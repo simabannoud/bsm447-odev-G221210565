@@ -1,24 +1,27 @@
 {
   "expo": {
     "name": "Japon Sofrası",
-    "slug": "mobile",
+    "slug": "japon-sofrasi-g221210565",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/japon-sofrasi-icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      "package": "com.simabannoud.japonsofrasi",
+      "versionCode": 1,
+      "icon": "./assets/japon-sofrasi-icon.png"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/japon-sofrasi-icon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "894ba1a0-f583-432c-ade1-6320dc2dea60"
+      }
+    },
+    "owner": "simabannoud22"
   }
 }

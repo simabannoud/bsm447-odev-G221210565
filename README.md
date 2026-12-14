@@ -57,7 +57,7 @@ npm ci
 npx expo start --clear
 ```
 
-13 Aralık değişikliği yeni bağımlılık gerektirmez. Önceki sürüm çalışıyorsa dosyaları kopyaladıktan sonra `mobile` içinde `npx expo start --clear` yeterlidir.
+13 ve 14 Aralık değişiklikleri yeni uygulama bağımlılığı gerektirmez. Önceki sürüm çalışıyorsa dosyaları kopyaladıktan sonra `mobile` içinde `npx expo start --clear` yeterlidir.
 
 Expo Go'da QR kodu okutun. Telefon ve bilgisayar aynı Wi-Fi ağına bağlı olmalıdır. Çalışan Metro'yu güncellemeden önce Ctrl+C ile durdurun; Git komutlarını ayrı terminalde depo kökünden çalıştırın.
 
@@ -83,7 +83,36 @@ Gerçek cihazdan çekilecek üç görüntü henüz eklenmedi:
 
 ## APK
 
-Henüz üretilmedi. EAS preview ile üretilen, telefonda denenmiş APK bağlantısı eklenecek.
+14 Aralık'ta `mobile/eas.json` içine `preview` profili eklendi. Profil `distribution: internal`, `developmentClient: false` ve `android.buildType: apk` kullanır. Uygulamanın özel simgesi `mobile/assets/japon-sofrasi-icon.png` dosyasındadır (1024×1024 PNG). Android paket kimliği `com.simabannoud.japonsofrasi`, sürüm kodu 1'dir. Varsayılan şablon adaptiveIcon ayarı kaldırıldı; Android kendi özel `icon` dosyasını kullanır.
+
+Hazırlık kopyasında Expo app config okuması, EAS preview şema kontrolü ve 1024×1024 PNG dosya kontrolü başarılı oldu. `expo-doctor` 20/20 kontrolü geçti. Bu kontroller bulut derlemesi veya APK cihaz testi değildir.
+
+**APK henüz üretilmedi / telefonda doğrulanmadı.** Gerçek indirme bağlantısı derleme ve cihaz testi tamamlandıktan sonra buraya eklenecek. Expo hesabı veya EAS proje kimliği bu dosyalarda uydurulmaz; `eas init` oturum açan hesaba gerçek projeyi bağlar.
+
+### Preview APK üretme
+
+Tüm EAS komutları depo kökünden değil, **mobile** klasöründen çalıştırılır:
+
+```powershell
+cd mobile
+npx expo-doctor
+npx eas-cli@latest login
+npx eas-cli@latest init
+```
+
+İlk kullanımda Expo hesabınızla giriş yapın; hesabınız yoksa https://expo.dev/signup üzerinden oluşturun. `init` sırasında `japon-sofrasi-g221210565` projesini hesabınızda oluşturun veya doğru mevcut projeyi seçin. Komutun eklediği gerçek `extra.eas.projectId` değerini koruyun; bundan sonra eski app.json kopyasını yeniden yapıştırmayın.
+
+Dosyaları inceleyip gerçek yapılandırma değişikliğini commit/push yaptıktan sonra aynı mobile klasöründe:
+
+```powershell
+npx eas-cli@latest build --platform android --profile preview
+```
+
+İlk derlemede Android keystore oluşturulması sorulursa EAS'in yönetilen keystore oluşturmasını seçin. Bu işlem uygulama mağazasına yayınlama değildir. Derleme sonunda gösterilen sayfadan APK'yı Android telefona indirin ve kurun. Metro'yu durdurup bilgisayardan bağımsız açıldığını kontrol edin. Expo Go içindeki kayıtlar bağımsız APK'ya aktarılmış varsayılmaz: test için APK içinde yeni iki tarif kaydedin, kapatıp açın, birini kaldırıp tekrar açın.
+
+Bu dosyalar yalnızca derleme hazırlığıdır; bulut derlemesi, imzalama, APK kurulumu ve cihaz testi henüz gerçekleştirilmedi.
+
+Başvuru kaynakları: [Expo APK](https://docs.expo.dev/build-reference/apk/), [ilk derleme](https://docs.expo.dev/build/setup/), [app config](https://docs.expo.dev/versions/v58.0.0/config/app/).
 
 ## Ekran kaydı
 
@@ -99,7 +128,9 @@ Henüz eklenmedi. Liste, Detay ve Kaydedilenler'i gösteren en fazla 1 dakikalı
 - [x] AsyncStorage ile kaydetme/kaldırma (kod)
 - [x] Depolama yükleme/hata/yeniden deneme durumları (kod)
 - [ ] 13 Aralık sürümünün telefonda son kontrolü
-- [ ] Özel uygulama simgesi ve Android'de kontrolü
+- [x] Özel uygulama simgesi ve app.json yapılandırması (dosyalar)
+- [x] EAS preview APK profili (yapılandırma)
+- [ ] Simgenin kurulan APK üzerinde kontrolü
 - [ ] Çalışan EAS preview APK ve bağlantısı
 - [ ] Üç gerçek ekran görüntüsü
 - [ ] En fazla 1 dakikalık ekran kaydı ve bağlantısı
