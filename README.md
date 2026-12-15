@@ -2,6 +2,8 @@
 
 BSM447 Mobil Uygulama Geliştirme — Dönem Ödevi
 
+**GitHub deposu (public):** https://github.com/simabannoud/bsm447-odev-G221210565
+
 ## Öğrenci ve ödev bilgileri
 
 | Alan | Bilgi |
@@ -65,7 +67,7 @@ Expo Go'da QR kodu okutun. Telefon ve bilgisayar aynı Wi-Fi ağına bağlı olm
 
 13 Aralık kodu için ayrı doğrulama kopyasında ESLint / Hooks kuralları ve TypeScript `checkJs` ile tip kontrolü yapıldı. Depolama taklidiyle React testlerinde ilk okuma tamamlanmadan yazmanın engellenmesi, kaydetme/kaldırma ve yeniden açılış, başarısız yazma, hızlı dokunuş, geçersiz veriyi koruma ve tekrar okuma senaryoları kontrol edildi. Bu kontroller gerçek Android cihaz testinin yerine geçmez.
 
-APK Android telefona kuruldu. 15 Aralık cihaz görüntülerinde Liste, tarif ayrıntıları ve bir kayıt içeren Kaydedilenler ekranı görüldü. Ekran kaydında Sushi araması, kaydetme ve kaldırma işlemleri de gösterildi. Videolar denendi; aşağıdaki dış kaynak notu geçerlidir. Kapatıp açtıktan sonra kaydın kalması ve silmenin kalıcı olması son cihaz kontrol listesinde ayrıca doğrulanmalıdır:
+APK Android telefona kuruldu. 15 Aralık cihaz görüntülerinde Liste, tarif ayrıntıları ve bir kayıt içeren Kaydedilenler ekranı görüldü. Ekran kaydında Sushi araması, kaydetme ve kaldırma işlemleri de gösterildi. Videolar denendi; aşağıdaki dış kaynak notu geçerlidir. 15 Aralık son cihaz kontrolünde uygulama kapatılıp açıldıktan sonra kayıtların korunması ve kaldırılan kaydın tekrar görünmemesi kullanıcı tarafından doğrulandı. Diğer kontroller için:
 
 1. Listeyi açın; arama, Temizle, Detay ve geri dönüşü deneyin.
 2. İki tarif kaydedin, Kaydedilenler'de sayıyı ve kartları kontrol edin.
@@ -95,7 +97,7 @@ APK Android telefona kuruldu. 15 Aralık cihaz görüntülerinde Liste, tarif ay
 
 Hazırlık kopyasında Expo app config okuması, EAS preview şema kontrolü ve 1024×1024 PNG dosya kontrolü başarılı oldu. `expo-doctor` 20/20 kontrolü geçti. Bu kontroller bulut derlemesi veya APK cihaz testi değildir.
 
-**EAS preview derlemesi tamamlandı ve APK Android telefona kurularak açıldı.** Liste, detay ve kaydedilen bir tarifin görüntüleri yukarıdadır. Kalıcılık ve kaldırma işleminin yeniden açılış testi son kontrol listesinde ayrıca doğrulanmalıdır.
+**EAS preview derlemesi tamamlandı ve APK Android telefona kurularak açıldı.** Liste, detay ve kaydedilen bir tarifin görüntüleri yukarıdadır. Uygulama kapatılıp açıldıktan sonra kayıtların korunması ve kaldırmanın kalıcı olması son cihaz kontrolünde kullanıcı tarafından doğrulandı.
 
 [APK indirme / kurulum sayfası](https://expo.dev/accounts/simabannoud22/projects/japon-sofrasi-g221210565/builds/e8017851-bbd5-44c6-85e4-2ffaff9ffa5c)
 
@@ -146,7 +148,7 @@ Chicken Karaage için TheMealDB'nin döndürdüğü `strYoutube` bağlantısı c
 - [x] AsyncStorage ile kaydetme/kaldırma (kod)
 - [x] Depolama yükleme/hata/yeniden deneme durumları (kod)
 - [x] APK üzerinde Liste, Detay ve kayıtlı tarifin görüntülenmesi
-- [ ] Kaydetme ve kaldırmanın uygulama kapatılıp açıldıktan sonra kalıcılık kontrolü
+- [x] Kaydetme ve kaldırmanın uygulama kapatılıp açıldıktan sonra kalıcılık kontrolü (15 Aralık, cihaz denemesi)
 - [x] Özel uygulama simgesi ve app.json yapılandırması (dosyalar)
 - [x] EAS preview APK profili (yapılandırma)
 - [x] Simgenin kurulan APK üzerinde kontrolü (ekran kaydının başlangıcı)
@@ -155,7 +157,7 @@ Chicken Karaage için TheMealDB'nin döndürdüğü `strYoutube` bağlantısı c
 - [x] En fazla 1 dakikalık ekran kaydı ve bağlantısı (48 saniye)
 - [ ] En az 10 farklı günde en az 10 anlamlı commit şartının son kontrolü
 - [ ] `npx expo-doctor` kontrolü
-- [ ] `node_modules` ve `.expo` içermeyen `G221210565_BSM447.zip`
+- [x] `node_modules` ve `.expo` içermeyen `G221210565_BSM447.zip`
 - [ ] OBİS'e yükleme ve teslimin doğrulanması
 
 Son teslim: **15 Aralık 2026, 23.59 (Türkiye saati)**. Tarihi değiştirilmiş commit'ler kullanılmaz. `node_modules` ve `.expo` Git'e veya teslim ZIP'ine eklenmez.
