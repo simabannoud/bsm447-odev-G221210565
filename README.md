@@ -65,7 +65,7 @@ Expo Go'da QR kodu okutun. Telefon ve bilgisayar aynı Wi-Fi ağına bağlı olm
 
 13 Aralık kodu için ayrı doğrulama kopyasında ESLint / Hooks kuralları ve TypeScript `checkJs` ile tip kontrolü yapıldı. Depolama taklidiyle React testlerinde ilk okuma tamamlanmadan yazmanın engellenmesi, kaydetme/kaldırma ve yeniden açılış, başarısız yazma, hızlı dokunuş, geçersiz veriyi koruma ve tekrar okuma senaryoları kontrol edildi. Bu kontroller gerçek Android cihaz testinin yerine geçmez.
 
-Bu sürümün telefonda doğrulanması hâlâ gereklidir:
+APK Android telefona kuruldu. 15 Aralık cihaz görüntülerinde Liste, tarif ayrıntıları ve bir kayıt içeren Kaydedilenler ekranı görüldü. Ekran kaydında Sushi araması, kaydetme ve kaldırma işlemleri de gösterildi. Videolar denendi; aşağıdaki dış kaynak notu geçerlidir. Kapatıp açtıktan sonra kaydın kalması ve silmenin kalıcı olması son cihaz kontrol listesinde ayrıca doğrulanmalıdır:
 
 1. Listeyi açın; arama, Temizle, Detay ve geri dönüşü deneyin.
 2. İki tarif kaydedin, Kaydedilenler'de sayıyı ve kartları kontrol edin.
@@ -75,11 +75,19 @@ Bu sürümün telefonda doğrulanması hâlâ gereklidir:
 
 ## Ekran görüntüleri
 
-Gerçek cihazdan çekilecek üç görüntü henüz eklenmedi:
+15 Aralık 2026, Android telefona kurulmuş APK'dan alınan gerçek ekran görüntüleri:
 
-- Liste
-- Detay
-- Kaydedilenler
+### Liste
+
+<img src="docs/screenshots/liste.png" alt="Japon tarifleri listesi ve arama" width="280" />
+
+### Detay
+
+<img src="docs/screenshots/detay.png" alt="Tarif detayları, malzemeler ve kayıttan kaldırma düğmesi" width="280" />
+
+### Kaydedilenler
+
+<img src="docs/screenshots/kaydedilenler.png" alt="Kaydedilmiş bir tarifin gösterildiği ekran" width="280" />
 
 ## APK
 
@@ -87,7 +95,11 @@ Gerçek cihazdan çekilecek üç görüntü henüz eklenmedi:
 
 Hazırlık kopyasında Expo app config okuması, EAS preview şema kontrolü ve 1024×1024 PNG dosya kontrolü başarılı oldu. `expo-doctor` 20/20 kontrolü geçti. Bu kontroller bulut derlemesi veya APK cihaz testi değildir.
 
-**APK henüz üretilmedi / telefonda doğrulanmadı.** Gerçek indirme bağlantısı derleme ve cihaz testi tamamlandıktan sonra buraya eklenecek. Expo hesabı veya EAS proje kimliği bu dosyalarda uydurulmaz; `eas init` oturum açan hesaba gerçek projeyi bağlar.
+**EAS preview derlemesi tamamlandı ve APK Android telefona kurularak açıldı.** Liste, detay ve kaydedilen bir tarifin görüntüleri yukarıdadır. Kalıcılık ve kaldırma işleminin yeniden açılış testi son kontrol listesinde ayrıca doğrulanmalıdır.
+
+[APK indirme / kurulum sayfası](https://expo.dev/accounts/simabannoud22/projects/japon-sofrasi-g221210565/builds/e8017851-bbd5-44c6-85e4-2ffaff9ffa5c)
+
+Bu bağlantı EAS derleme sayfasını açar; sayfadaki indirme düğmesinden APK alınır.
 
 ### Preview APK üretme
 
@@ -96,11 +108,11 @@ Tüm EAS komutları depo kökünden değil, **mobile** klasöründen çalıştı
 ```powershell
 cd mobile
 npx expo-doctor
-npx eas-cli@latest login
-npx eas-cli@latest init
+npx --yes eas-cli@latest login --browser
+npx --yes eas-cli@latest whoami
 ```
 
-İlk kullanımda Expo hesabınızla giriş yapın; hesabınız yoksa https://expo.dev/signup üzerinden oluşturun. `init` sırasında `japon-sofrasi-g221210565` projesini hesabınızda oluşturun veya doğru mevcut projeyi seçin. Komutun eklediği gerçek `extra.eas.projectId` değerini koruyun; bundan sonra eski app.json kopyasını yeniden yapıştırmayın.
+Proje Expo hesabına bağlanmıştır. Mevcut app.json içindeki gerçek `extra.eas.projectId` değerini koruyun. Derleme komutunu çalıştıracak hesabın bu projeye erişimi olmalıdır.
 
 Dosyaları inceleyip gerçek yapılandırma değişikliğini commit/push yaptıktan sonra aynı mobile klasöründe:
 
@@ -110,13 +122,19 @@ npx eas-cli@latest build --platform android --profile preview
 
 İlk derlemede Android keystore oluşturulması sorulursa EAS'in yönetilen keystore oluşturmasını seçin. Bu işlem uygulama mağazasına yayınlama değildir. Derleme sonunda gösterilen sayfadan APK'yı Android telefona indirin ve kurun. Metro'yu durdurup bilgisayardan bağımsız açıldığını kontrol edin. Expo Go içindeki kayıtlar bağımsız APK'ya aktarılmış varsayılmaz: test için APK içinde yeni iki tarif kaydedin, kapatıp açın, birini kaldırıp tekrar açın.
 
-Bu dosyalar yalnızca derleme hazırlığıdır; bulut derlemesi, imzalama, APK kurulumu ve cihaz testi henüz gerçekleştirilmedi.
+Mevcut APK bu profil ile oluşturuldu. Uygulama kodu veya yerel yapılandırma değişirse yeni APK derlemesi gerekir; yalnız README ve ekran görüntüsü eklemek için yeniden APK oluşturmak gerekmez.
 
 Başvuru kaynakları: [Expo APK](https://docs.expo.dev/build-reference/apk/), [ilk derleme](https://docs.expo.dev/build/setup/), [app config](https://docs.expo.dev/versions/v58.0.0/config/app/).
 
+## Video bağlantıları hakkında cihaz testi notu
+
+Chicken Karaage için TheMealDB'nin döndürdüğü `strYoutube` bağlantısı cihazdan açıldığında YouTube'da “özel video” uyarısı görüldü. Diğer tariflerin video bağlantıları cihaz denemesinde açıldı. Uygulama API'nin verdiği bağlantıyı `Linking.openURL` ile açar; videonun YouTube üzerindeki erişim durumu dış kaynağa bağlıdır. Bağlantı sabit başka bir videoyla değiştirilmedi.
+
 ## Ekran kaydı
 
-Henüz eklenmedi. Liste, Detay ve Kaydedilenler'i gösteren en fazla 1 dakikalık kayıt bağlantısı eklenecek.
+[Uygulama ekran kaydını izle / indir (48 saniye)](docs/demo.mp4)
+
+15 Aralık 2026 tarihinde Android telefona kurulmuş APK üzerinden kaydedildi. Liste, küçük/büyük harflerle Sushi araması, tarif ayrıntıları, kaydetme, Kaydedilenler ve kayıttan kaldırma akışı gösterilir. Kayıt, YouTube uygulamasında geçirilen bölüm çıkarılarak 1 dakikanın altına indirildi; uygulama içindeki işlemler normal hızdadır. Video dosyası `docs/demo.mp4` yolundadır.
 
 ## Kalan teslim işleri
 
@@ -127,13 +145,14 @@ Henüz eklenmedi. Liste, Detay ve Kaydedilenler'i gösteren en fazla 1 dakikalı
 - [x] React Navigation Bottom Tabs + Stack ve route.params (kod)
 - [x] AsyncStorage ile kaydetme/kaldırma (kod)
 - [x] Depolama yükleme/hata/yeniden deneme durumları (kod)
-- [ ] 13 Aralık sürümünün telefonda son kontrolü
+- [x] APK üzerinde Liste, Detay ve kayıtlı tarifin görüntülenmesi
+- [ ] Kaydetme ve kaldırmanın uygulama kapatılıp açıldıktan sonra kalıcılık kontrolü
 - [x] Özel uygulama simgesi ve app.json yapılandırması (dosyalar)
 - [x] EAS preview APK profili (yapılandırma)
-- [ ] Simgenin kurulan APK üzerinde kontrolü
-- [ ] Çalışan EAS preview APK ve bağlantısı
-- [ ] Üç gerçek ekran görüntüsü
-- [ ] En fazla 1 dakikalık ekran kaydı ve bağlantısı
+- [x] Simgenin kurulan APK üzerinde kontrolü (ekran kaydının başlangıcı)
+- [x] EAS preview APK üretimi, telefonda açılışı ve kurulum bağlantısı
+- [x] Üç gerçek ekran görüntüsü
+- [x] En fazla 1 dakikalık ekran kaydı ve bağlantısı (48 saniye)
 - [ ] En az 10 farklı günde en az 10 anlamlı commit şartının son kontrolü
 - [ ] `npx expo-doctor` kontrolü
 - [ ] `node_modules` ve `.expo` içermeyen `G221210565_BSM447.zip`
